@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36141113",
+ "email": "yang94080@gmail.com",
+ "head": "3cbaebac8e9a89d6863f3baf34fe8dc1665d8268",
+ "base": "5eac6391f2017f6ecfda9957e70a1b21639e1c49",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "99fb4ab100a49023a9700bb2e1f899d2ad17a01ecac5df4733b72bca4ed2ec93",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 392,
+   "exercise": "4.6",
+   "quote": "    mem_mip     := csr.io.mip",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When WFI instruction first reaches the MEM, timer interrupt is not yet pending.csr.io.mip is 0x000, so WFI starts waiting.After few cycles later, the timer interrupt wakes the WFI instruction.At that point, mip is 0x080. The WFI retirement record still contains 0x000, the value saved when it started waiting.For instance, if this line saved 0x008, the t3mi-wfi test in RiscvTestsSpec would fail. The retirement record would show MSIP set even though the progrma never raised a software interrupt."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 87,
+   "exercise": "4.8",
+   "quote": "  when(flush){",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "When flush is true, the next value of 'pc' will choose io.redirect.bits. If the req.fire is also ture in the cycle, then redirect has the prioirty.Assume that recieving redirect at cycle N, pc renew at the rising clock edge between cycle N and N+1. In cycle N+1, req.bits.addr reads the renewed pc, so the next fetch request uses the redirect target."
+  }
+ ],
+ "answered_at": "2026-12-14T16:38:54+0800"
+}
