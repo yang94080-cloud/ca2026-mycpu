@@ -1,0 +1,39 @@
+{
+ "schema": 2,
+ "student": "Q36141113",
+ "email": "yang94080@gmail.com",
+ "head": "62ea39da1e6aac9abc9894096b3d04783e7cb08d",
+ "base": "3cbaebac8e9a89d6863f3baf34fe8dc1665d8268",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "af46dfd4451a84015f768248078693137b93b57f9ca7bf767d6fa0cacb135c63",
+ "questions": [
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 138,
+   "exercise": null,
+   "quote": ".Lclz_check8:",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": ".Lclz_check8: marks the start of the next check. If any of the upper 16 bits is 1, bne jumps to this label, skipping the instructions that add 16 to the count and shift a0 left. The label itself takes zero cycles. If I delete only the label and leave bne unchanged, the assembler cannot resolve the branch target. Assembly fails, so there is no execution cycle count to compare."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 20,
+   "exercise": null,
+   "quote": "    slli    a3, a3, 15",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "a3 holds the rs1 register number.  slli a3, a3, 15 places the rs1 register number in bits [19:15] of the instruction word .Removing the shift would produce the wrong rs1 when rs1 is nonzero  ,and would make the encoder execute one fewer instruction, so I would expect the call to take fewer cycles."
+  }
+ ],
+ "answered_at": "2026-12-16T15:11:02+0800"
+}
