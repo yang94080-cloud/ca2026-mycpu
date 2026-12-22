@@ -45,3 +45,4 @@ quiz-sine  user     T1
 quiz-nn    user     T1
 quiz-enc   user     T1
 report-hazard user T4
+report-serialize privileged T4
