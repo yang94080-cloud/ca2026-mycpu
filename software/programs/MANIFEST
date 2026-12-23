@@ -44,6 +44,7 @@ quiz-arith user     T1
 quiz-sine  user     T1
 quiz-nn    user     T1
 quiz-enc   user     T1
+report-irqdiv privileged T3
 report-hazard user T4
 report-serialize privileged T4
 report-device privileged T5
