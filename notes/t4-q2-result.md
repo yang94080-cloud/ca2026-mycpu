@@ -54,17 +54,28 @@ resolves it in ID and leaves one (46). The final fall-through adds none.
 
 Each entry below counts non-retiring cycles. The breakdown uses the FST
 event signals aligned to the retire log, stopping at the harness end record.
-The initial gap before the first decrement belongs to setup. Gaps following
-calls and returns are assigned to the region before the next retirement.
+The initial gap before the first decrement belongs to setup. The output
+region starts when 0x80000074 retires and ends just before 0x80000080
+retires. It includes the flush after the return from puts.
 
 | Outside region | Stall | Forward | EarlyBranch |
 |---|---:|---:|---:|
 | Startup through transfer to main | 27 | 17 | 13 |
 | Main setup including first t0 dependency | 5 | 0 | 0 |
-| Message setup, puts and return to main | 244 | 170 | 121 |
+| Message setup, puts and return to main | 244 | 168 | 120 |
 | Main epilogue and return | 3 | 2 | 2 |
 | Runtime exit | 8 | 4 | 2 |
-| **Outside extra cycles** | **287** | **193** | **138** |
+| **Outside extra cycles** | **287** | **191** | **137** |
+
+The cycle ranges below are inclusive. Each output region retires 204
+instructions. The final flush cycles are already included in the flush
+column and count once.
+
+| Variant | Output cycles | Stalls | Flushes | Last flush after puts | Extra cycles |
+|---|---:|---:|---:|---:|---:|
+| Stall | 98–545 | 100 | 144 | 544–545 | 448 − 204 = 244 |
+| Forward | 78–449 | 24 | 144 | 448–449 | 372 − 204 = 168 |
+| EarlyBranch | 70–393 | 48 | 72 | 393 | 324 − 204 = 120 |
 
 In Stall, the initialization at 0x80000058 writes t0. The first decrement
 is held in ID at cycle 57, producing an idle cycle at 59. This happens
