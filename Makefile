@@ -34,6 +34,23 @@ BOOTCAMP_DIR    ?= $(EXTERNALS)/chisel-bootcamp
 # path is relative to the root of this repository.
 BOOTCAMP_SRC    ?=
 
+# Ethernet dependencies for the T5 SoC.
+TAXI_URL    ?= https://github.com/fpganinja/taxi
+TAXI_COMMIT ?= cc70b270b910d369ab1ad7b3855e76399fd461f1
+TAXI_DIR    ?= $(EXTERNALS)/taxi
+
+FREERTOS_KERNEL_URL    ?= https://github.com/FreeRTOS/FreeRTOS-Kernel
+FREERTOS_KERNEL_COMMIT ?= 89592801dd8b73329a7583719b7e3567b50910e5
+FREERTOS_KERNEL_DIR    ?= $(EXTERNALS)/freertos-kernel
+
+FREERTOS_TCP_URL    ?= https://github.com/FreeRTOS/FreeRTOS-Plus-TCP
+FREERTOS_TCP_COMMIT ?= b86ad086e9870099bb0ac18a75dcb7f6dd508cc7
+FREERTOS_TCP_DIR    ?= $(EXTERNALS)/freertos-tcp
+
+LIBSLIRP_URL    ?= https://gitlab.freedesktop.org/slirp/libslirp.git
+LIBSLIRP_COMMIT ?= 73e7e5f592966de8cda3479869328c3dd7a13ef8
+LIBSLIRP_DIR    ?= $(EXTERNALS)/libslirp
+
 # riscv-arch-test, ACT4 framework (4.1.x). Pinned to the same commit as
 # rv32emu v1.3 (ARCH_TEST_REV in its mk/riscv-arch-test.mk), so both run the
 # same tests. The pin is the last word of tests/act4/VERSION, which
@@ -218,6 +235,20 @@ fetch-bootcamp:
 
 fetch-act4:
 	@$(FETCH) $(ACT_URL) $(ACT_COMMIT) $(ACT_DIR)
+
+.PHONY: fetch-taxi fetch-freertos-kernel fetch-freertos-tcp fetch-libslirp
+
+fetch-taxi:
+	@$(FETCH) $(TAXI_URL) $(TAXI_COMMIT) $(TAXI_DIR)
+
+fetch-freertos-kernel:
+	@$(FETCH) $(FREERTOS_KERNEL_URL) $(FREERTOS_KERNEL_COMMIT) $(FREERTOS_KERNEL_DIR)
+
+fetch-freertos-tcp:
+	@$(FETCH) $(FREERTOS_TCP_URL) $(FREERTOS_TCP_COMMIT) $(FREERTOS_TCP_DIR)
+
+fetch-libslirp:
+	@$(FETCH) $(LIBSLIRP_URL) $(LIBSLIRP_COMMIT) $(LIBSLIRP_DIR)
 
 fetch-rv32emu:
 	@$(FETCH) $(RV32EMU_URL) $(RV32EMU_COMMIT) $(RV32EMU_DIR)
